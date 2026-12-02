@@ -347,6 +347,8 @@ export function closeContext() { $('.ctx')?.remove(); document.removeEventListen
 const waiters = new Map();
 let pollTimer = null;
 let pollGeneration = 0;
+let pageVersion = null;  // the SuperGallery version this page was loaded with
+let laterVersion = null; // "Later" hides the notice until an even newer version arrives
 const taskStates = new Map();
 let sawTasks = false;
 export function stopPolling() { clearTimeout(pollTimer); pollGeneration++; }
@@ -404,6 +406,10 @@ export async function poll(soon = false) {
   try {
     state.status = await api('/status');
       if (generation !== pollGeneration) return;
+    if (state.status.version) {
+      pageVersion = pageVersion || state.status.version;
+      if (state.status.version !== pageVersion) updateNotice(state.status.version);
+    }
     if(state.status.features && JSON.stringify(state.features)!==JSON.stringify(state.status.features)) {state.features=state.status.features;emit('features',state.features);}
     emit('connection', true);
     emit('status', state.status);
@@ -426,6 +432,15 @@ export async function poll(soon = false) {
   const busy = state.status?.tasks.some((t) => t.status === 'running' || t.status === 'queued');
   const watched = [...waiters.values()].some((w) => w.card && !w.card.hidden);
   pollTimer = setTimeout(poll, watched ? 600 : busy || waiters.size ? 1200 : 8000);
+}
+// The NAS was updated while this page stayed open: its pages and scripts are the old ones until reloaded.
+function updateNotice(version) {
+  if (version === laterVersion || document.querySelector('.update-notice')) return;
+  const el = h(`<div class="update-notice" role="status" aria-live="polite">${icon('refresh')}<span>SuperGallery was updated to ${esc(version)}. Reload to use the new version.</span>
+    <button class="btn sm primary reload-now">Reload</button><button class="btn sm ghost reload-later">Later</button></div>`);
+  $('.reload-now', el).onclick = () => location.reload();
+  $('.reload-later', el).onclick = () => { laterVersion = version; el.remove(); };
+  document.body.append(el);
 }
 function taskMessage(t) {
   if (t.status === 'error') return [`${esc(t.label)} failed: ${esc(t.message)}`, 'err', 8000];

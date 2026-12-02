@@ -1,10 +1,20 @@
+SuperGallery 2.8.2 tells open tabs about updates.
+
+## Better
+- **Update notice:** if your NAS is updated while SuperGallery is open, the page tells you and offers Reload, so you never keep using old pages by mistake. Choose Later to finish what you are doing first.
+
+## Install or update
+Use `ghcr.io/saikrishnadaddala/supergallery:2.8.2` (or `:latest`). On a UGREEN NAS: Docker → Project → supergallery → Redeploy, tick "Pull the latest image". Tabs already open on 2.8.1 or earlier need one manual reload; from 2.8.2 on, the page asks you.
+
+---
+
 SuperGallery 2.8.1 fixes People groups that 2.8.0 joined too eagerly.
 
 ## Fixed
 - **Crowd faces in the wrong person:** 2.8.0 brought split groups together by comparing average faces, and some groups from event photos took in faces of other people. 2.8.1 compares faces with faces, moves wrongly joined faces out of unnamed groups once after updating, and checks new faces the same way. Groups you named are not changed.
 
 ## Install or update
-Use `ghcr.io/saikrishnadaddala/supergallery:2.8.1` (or `:latest`). On a UGREEN NAS: Docker → Project → supergallery → Redeploy, tick "Pull the latest image". The repair runs by itself in the background after the update (a few minutes on a large library).
+Use `ghcr.io/saikrishnadaddala/supergallery:2.8.1`. On a UGREEN NAS: Docker → Project → supergallery → Redeploy, tick "Pull the latest image". The repair runs by itself in the background after the update (a few minutes on a large library).
 
 ---
 

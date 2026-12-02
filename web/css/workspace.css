@@ -387,3 +387,12 @@ body { letter-spacing: .01em; }
   .suggest-actions .btn { min-height: 44px; justify-content: center; }
   .suggest-actions .muted { grid-column: 1 / -1; text-align: center; }
 }
+
+/* "SuperGallery was updated": stays until Reload or Later. */
+.update-notice { position: fixed; z-index: 2450; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 32px); padding: 12px 14px 12px 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: .875rem; }
+.update-notice > .i { color: var(--accent); width: 20px; height: 20px; flex: none; }
+.update-notice span { flex: 1 1 220px; line-height: 1.4; }
+@media (max-width: 760px) {
+  .update-notice { bottom: calc(82px + env(safe-area-inset-bottom)); width: calc(100% - 32px); }
+  .update-notice .btn { min-height: 40px; }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.2 — 2026-12-03
+
+- When the NAS is updated while SuperGallery is open in a browser tab, the tab now says "SuperGallery was updated to X. Reload to use the new version." with Reload and Later, instead of quietly running the old pages against the new NAS until someone reloads. Later hides it until a newer version arrives.
+
 ## 2.8.1 — 2026-11-22
 
 - People: 2.8.0 joined groups by comparing their average faces. In big groups the average drifts toward a generic face that small, blurry crowd faces resemble, so some groups from event photos took in faces of other people. Groups are now compared face to face (the average similarity of their most confident faces), which on real photos still joins every split person tested and joins no one else; the average face only picks the candidates.
